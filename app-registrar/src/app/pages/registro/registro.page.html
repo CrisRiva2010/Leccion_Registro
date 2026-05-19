@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text="Regresar" mode="ios"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registro de Usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form #formulario="ngForm" (ngSubmit)="onSubmit(formulario)">
+
+    <ion-list>
+      <ion-list-header>
+        <ion-label>
+          Formulario válido: {{ formulario.valid && usuario.password === usuario.confirmPassword }}
+        </ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <!-- ✅ CORRECCIÓN: label-placement="floating" reemplaza position="floating" (Ionic 7+) -->
+        <ion-input
+          label="Usuario:"
+          label-placement="floating"
+          type="text"
+          name="nombre"
+          [(ngModel)]="usuario.nombre"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Email:"
+          label-placement="floating"
+          type="email"
+          name="email"
+          [(ngModel)]="usuario.email"
+          pattern="^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Contraseña:"
+          label-placement="floating"
+          type="password"
+          name="password"
+          [(ngModel)]="usuario.password"
+          minlength="8"
+          pattern="^(?=.*[A-Z])(?=.*\d).+$"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Confirmar contraseña:"
+          label-placement="floating"
+          type="password"
+          name="confirmPassword"
+          [(ngModel)]="usuario.confirmPassword"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" *ngIf="usuario.password !== usuario.confirmPassword && usuario.confirmPassword !== ''">
+        <ion-label color="danger" class="ion-text-wrap">
+          <small>Las contraseñas no coinciden.</small>
+        </ion-label>
+      </ion-item>
+
+    </ion-list>
+
+    <div class="ion-padding">
+      <ion-button
+        [disabled]="formulario.invalid || usuario.password !== usuario.confirmPassword"
+        type="submit"
+        expand="block">
+        Crear cuenta
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

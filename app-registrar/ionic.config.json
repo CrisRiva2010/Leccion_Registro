@@ -1,0 +1,7 @@
+{
+  "name": "app-registrar",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
